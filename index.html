@@ -1,7 +1,7 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Redação da Alice</title>
+<title>ENEM</title>
 <meta name="theme-color" content="#2560e6"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Redação">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ENEM">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -98,13 +98,28 @@ textarea{width:100%;min-height:190px;border:2px solid var(--line);border-radius:
 @media (prefers-reduced-motion:reduce){.spin{animation:none}}
 .src a{display:block;font-size:15px;color:var(--blue);overflow-wrap:anywhere}
 .party{font-size:48px;line-height:1}
+.duo{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.duo button{background:var(--card);border-radius:24px;padding:22px;text-align:left;min-height:170px;display:flex;flex-direction:column;gap:8px;justify-content:flex-end;box-shadow:0 1px 0 var(--line),0 8px 24px rgba(20,33,61,.08);font-weight:400}
+.duo b{font-size:26px;line-height:1.1}.duo span{color:var(--soft);font-size:16px}.duo i{font-style:normal;font-size:44px;line-height:1}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{background:var(--bg);border:2px solid var(--line);font-weight:500}
+.opts button.on{background:var(--blueBg);border-color:var(--blue);color:var(--blue)}
+.qtxt{font-size:18px;line-height:1.65}.qtxt img,.alt img{display:block;max-width:100%;height:auto;margin:10px 0;border-radius:8px;background:#fff}
+.alts{display:grid;gap:10px;margin-top:6px}
+.alt{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--card);border:2px solid var(--line);font-weight:400;padding:12px 14px;width:100%}
+.alt>b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--bg);display:grid;place-items:center}
+.alt.sel{border-color:var(--blue);background:var(--blueBg)}.alt.sel>b{background:var(--blue);color:#fff}
+.alt.ok{border-color:var(--ok);background:var(--okBg)}.alt.ok>b{background:var(--ok);color:#fff}
+.alt.bad{border-color:var(--warn);background:var(--warnBg)}.alt.bad>b{background:var(--warn);color:#fff}
+.alt:disabled{opacity:1}
+
 .festa{display:block;width:100%;border-radius:16px;margin-bottom:12px}
 </style>
 
 </head><body>
 <header class="hero">
   <div class="wrap">
-    <div class="top"><b>Redação da Alice · ENEM 2027</b><button class="ghost" id="homeBtn" style="color:#fff" hidden>← Início</button></div>
+    <div class="top"><b>Alice · ENEM 2027</b><button class="ghost" id="homeBtn" style="color:#fff" hidden>← Início</button></div>
     <h1 id="hTitle">Oi, Alice!</h1>
     <p id="hSub">Uma redação por semana, sem pressa e por partes.</p>
     <span class="lvl" id="hLvl"></span>
@@ -117,7 +132,7 @@ textarea{width:100%;min-height:190px;border:2px solid var(--line);border-radius:
 {
 const CAL = [{"d": "03/02", "n": 1, "t": "Os impactos do uso excessivo do celular entre os jovens brasileiros", "r": ["Documentário “O Dilema das Redes” (Netflix, 2020) – como as redes prendem nossa atenção", "Lei 15.100/2025 – restringe o uso de celular nas escolas do Brasil", "Filósofo Byung-Chul Han, “Sociedade do Cansaço” – excesso de estímulos e esgotamento"], "a": null}, {"d": "10/02", "n": 0, "t": "SEM REDAÇÃO – Quarta-feira de Cinzas (Carnaval)", "r": [], "a": null}, {"d": "17/02", "n": 1, "t": "Caminhos para combater o desperdício de alimentos no Brasil", "r": ["Curta “Ilha das Flores” (Jorge Furtado, 1989, 13 min no YouTube)", "Constituição Federal, art. 6º – a alimentação é um direito social", "FAO/ONU – cerca de 1/3 dos alimentos produzidos no mundo é perdido ou desperdiçado"], "a": null}, {"d": "24/02", "n": 1, "t": "Desafios para a inclusão de pessoas com deficiência no mercado de trabalho", "r": ["Filme “Intocáveis” (2011)", "Lei Brasileira de Inclusão (Lei 13.146/2015)", "Lei de Cotas (Lei 8.213/1991, art. 93) – empresas com 100+ funcionários devem contratar PcD"], "a": null}, {"d": "03/03", "n": 1, "t": "Os impactos das fake news na sociedade brasileira", "r": ["Documentário “Privacidade Hackeada” (Netflix, 2019) – caso Cambridge Analytica", "Pesquisa do MIT (revista Science, 2018) – notícias falsas se espalham mais rápido que as verdadeiras", "“Pós-verdade” – escolhida palavra do ano pelo Dicionário Oxford em 2016"], "a": "LIVRO DO MÊS: comece já “Quarto de Despejo”, de Carolina Maria de Jesus (diário curto, tem audiolivro). Ele será usado na redação de 31/03."}, {"d": "10/03", "n": 1, "t": "Caminhos para combater a violência contra a mulher no Brasil", "r": ["Lei Maria da Penha (Lei 11.340/2006)", "Lei do Feminicídio (Lei 13.104/2015)", "Simone de Beauvoir: “Ninguém nasce mulher: torna-se mulher” (O Segundo Sexo, 1949)"], "a": "Lembrete: continue “Quarto de Despejo” para a redação de 31/03."}, {"d": "17/03", "n": 1, "t": "Caminhos para garantir o acesso ao saneamento básico no Brasil", "r": ["Marco Legal do Saneamento (Lei 14.026/2020) – meta de universalizar água e esgoto até 2033", "Constituição Federal, art. 225 – direito ao meio ambiente equilibrado", "Instituto Trata Brasil – rankings anuais de saneamento das cidades brasileiras"], "a": "Lembrete: continue “Quarto de Despejo” para a redação de 31/03."}, {"d": "24/03", "n": 1, "t": "Desafios para o descarte correto do lixo no Brasil", "r": ["Documentário “Lixo Extraordinário” (Vik Muniz, 2010)", "Política Nacional de Resíduos Sólidos (Lei 12.305/2010)", "Zygmunt Bauman – sociedade de consumo e o descarte rápido das coisas"], "a": "Lembrete: termine “Quarto de Despejo” – ele é o repertório da próxima semana."}, {"d": "31/03", "n": 1, "t": "Desafios para erradicar a fome no Brasil", "r": ["LIVRO: “Quarto de Despejo” (Carolina Maria de Jesus, 1960) – a fome vista por dentro", "Josué de Castro, “Geografia da Fome” (1946) – a fome como problema social, não natural", "ONU/FAO (2025) – Brasil voltou a sair do Mapa da Fome, mas a insegurança alimentar persiste"], "a": null}, {"d": "07/04", "n": 2, "t": "A persistência do racismo na sociedade brasileira", "r": ["Djamila Ribeiro, “Pequeno Manual Antirracista” (2019) – livro curto", "Lei 14.532/2023 – equiparou a injúria racial ao crime de racismo", "Filme “Medida Provisória” (Lázaro Ramos, 2022)"], "a": null}, {"d": "14/04", "n": 2, "t": "Caminhos para reduzir os acidentes de trânsito no Brasil", "r": ["Lei Seca (Lei 11.705/2008)", "Código de Trânsito Brasileiro (Lei 9.503/1997)", "ONU/OMS – Década de Ação pela Segurança no Trânsito 2021–2030"], "a": "Atenção: na semana que vem (21/04, Tiradentes) NÃO tem redação."}, {"d": "21/04", "n": 0, "t": "SEM REDAÇÃO – Feriado de Tiradentes", "r": [], "a": null}, {"d": "28/04", "n": 2, "t": "Desafios para a valorização dos povos indígenas no Brasil", "r": ["Ailton Krenak, “Ideias para Adiar o Fim do Mundo” (2019) – livro curto", "Constituição Federal, art. 231 – direitos dos povos indígenas às suas terras", "Documentário “O Território” (2022) – o povo Uru-eu-wau-wau na Amazônia"], "a": null}, {"d": "05/05", "n": 2, "t": "Desafios para combater o trabalho infantil no Brasil", "r": ["Filme “Cafarnaum” (2018)", "Estatuto da Criança e do Adolescente (Lei 8.069/1990)", "Constituição, art. 7º – proíbe trabalho antes dos 16 anos (exceto aprendiz a partir dos 14)"], "a": "SÉRIE DO MÊS: assista “Adolescência” (Netflix, 2025, 4 episódios). Ela será usada na redação de 26/05."}, {"d": "12/05", "n": 2, "t": "Os impactos das apostas online (bets) na sociedade brasileira", "r": ["Lei 14.790/2023 – regulamenta as apostas de quota fixa no Brasil", "Zygmunt Bauman, “Modernidade Líquida” – prazer imediato e consumo", "Dostoiévski, “O Jogador” (1866) – o vício em jogo na literatura"], "a": "Lembrete: continue a série “Adolescência” para a redação de 26/05."}, {"d": "19/05", "n": 2, "t": "Desafios para a mobilidade urbana no Brasil", "r": ["Política Nacional de Mobilidade Urbana (Lei 12.587/2012)", "Constituição, art. 6º – transporte é direito social desde 2015", "Jornadas de Junho de 2013 – protestos que começaram pelo preço da passagem"], "a": "Lembrete: termine a série “Adolescência” – ela é o repertório da próxima semana."}, {"d": "26/05", "n": 2, "t": "Os riscos da exposição de adolescentes a conteúdos nocivos na internet", "r": ["SÉRIE: “Adolescência” (Netflix, 2025)", "Estatuto da Criança e do Adolescente (Lei 8.069/1990) – dever de proteção integral", "Documentário “O Dilema das Redes” (2020) – algoritmos que empurram conteúdos extremos"], "a": null}, {"d": "02/06", "n": 3, "t": "Desafios para enfrentar os eventos climáticos extremos no Brasil", "r": ["Enchentes no Rio Grande do Sul (2024)", "Acordo de Paris (2015) e COP30 em Belém (2025)", "Documentário “Uma Verdade Inconveniente” (2006)"], "a": null}, {"d": "09/06", "n": 3, "t": "Desafios para a valorização do professor no Brasil", "r": ["Paulo Freire, “Pedagogia da Autonomia” (1996)", "Plano Nacional de Educação (Lei 13.005/2014) – meta de valorizar o salário docente", "Filme “Escritores da Liberdade” (2007)"], "a": null}, {"d": "16/06", "n": 3, "t": "Desafios para o enfrentamento da invisibilidade do trabalho de cuidado realizado pela mulher no Brasil (tema ENEM 2023)", "r": ["IBGE – mulheres dedicam quase o dobro de horas que os homens aos afazeres domésticos e de cuidado", "Filme “Que Horas Ela Volta?” (Anna Muylaert, 2015)", "Simone de Beauvoir, “O Segundo Sexo” (1949)"], "a": null}, {"d": "23/06", "n": 3, "t": "Democratização do acesso ao cinema no Brasil (tema ENEM 2019)", "r": ["Filme “Cinema Paradiso” (1988)", "Constituição Federal, art. 215 – acesso às fontes da cultura nacional", "Walter Benjamin – a arte na era da reprodutibilidade técnica"], "a": null}, {"d": "30/06", "n": 3, "t": "Manipulação do comportamento do usuário pelo controle de dados na internet (tema ENEM 2018)", "r": ["Lei Geral de Proteção de Dados – LGPD (Lei 13.709/2018)", "Caso Cambridge Analytica / documentário “Privacidade Hackeada” (2019)", "Série “Black Mirror”, episódio “Queda Livre” (Nosedive)"], "a": "LIVRO DAS FÉRIAS: comece “Torto Arado”, de Itamar Vieira Junior (tem audiolivro). Ele será usado na redação de 25/08."}, {"d": "07/07", "n": 3, "t": "O estigma associado às doenças mentais na sociedade brasileira (tema ENEM 2020)", "r": ["Filme “Bicho de Sete Cabeças” (2001)", "Livro-reportagem e documentário “Holocausto Brasileiro” (Daniela Arbex, 2013/2016)", "Lei da Reforma Psiquiátrica (Lei 10.216/2001)"], "a": "Atenção: nas próximas 3 quartas (14, 21 e 28/07) NÃO tem redação – férias (datas a confirmar com a escola). Aproveite para ler “Torto Arado”."}, {"d": "14/07", "n": 0, "t": "SEM REDAÇÃO – Férias escolares (a confirmar)", "r": [], "a": null}, {"d": "21/07", "n": 0, "t": "SEM REDAÇÃO – Férias escolares (a confirmar)", "r": [], "a": null}, {"d": "28/07", "n": 0, "t": "SEM REDAÇÃO – Férias escolares (a confirmar)", "r": [], "a": null}, {"d": "04/08", "n": 3, "t": "Desafios para a valorização da herança africana no Brasil (tema ENEM 2024)", "r": ["Lei 10.639/2003 – ensino obrigatório de história e cultura afro-brasileira", "Documentário “AmarElo – É Tudo pra Ontem” (Emicida, Netflix, 2020)", "Lélia Gonzalez – conceito de “amefricanidade”"], "a": "Lembrete: continue “Torto Arado” para a redação de 25/08."}, {"d": "11/08", "n": 3, "t": "Desafios para a formação educacional de surdos no Brasil (tema ENEM 2017)", "r": ["Lei 10.436/2002 – reconhece a Libras como meio legal de comunicação", "Decreto 5.626/2005 – Libras nas escolas e formação de intérpretes", "Filme “No Ritmo do Coração” (CODA, 2021, Oscar de melhor filme)"], "a": "Lembrete: continue “Torto Arado” para a redação de 25/08."}, {"d": "18/08", "n": 3, "t": "Invisibilidade e registro civil: garantia de acesso à cidadania no Brasil (tema ENEM 2021)", "r": ["Constituição, art. 5º – registro de nascimento gratuito para quem precisa", "Lei 9.534/1997 – gratuidade da certidão de nascimento", "Hannah Arendt – cidadania como “o direito a ter direitos”"], "a": "Lembrete: termine “Torto Arado” – ele é o repertório da próxima semana."}, {"d": "25/08", "n": 3, "t": "Desafios para a valorização de comunidades e povos tradicionais no Brasil (tema ENEM 2022)", "r": ["LIVRO: “Torto Arado” (Itamar Vieira Junior, 2019)", "Constituição, ADCT art. 68 – direito dos quilombolas às suas terras", "Decreto 6.040/2007 – Política Nacional dos Povos e Comunidades Tradicionais"], "a": null}, {"d": "01/09", "n": 4, "t": "Perspectivas acerca do envelhecimento na sociedade brasileira (tema ENEM 2025 – REESCRITA da 1ª redação!)", "r": ["Estatuto da Pessoa Idosa (Lei 10.741/2003)", "Censo IBGE 2022 – cerca de 15% da população tem 60 anos ou mais", "Filme “Up – Altas Aventuras” (Pixar, 2009)"], "a": null}, {"d": "08/09", "n": 4, "t": "Desafios para combater a desinformação sobre vacinas no Brasil", "r": ["Revolta da Vacina (Rio de Janeiro, 1904)", "Programa Nacional de Imunizações – PNI (criado em 1973) e o Zé Gotinha", "Pesquisa do MIT (Science, 2018) – mentiras se espalham mais rápido"], "a": null}, {"d": "15/09", "n": 4, "t": "Os desafios do trabalho por aplicativos no Brasil", "r": ["Filme “Você Não Estava Aqui” (Ken Loach, 2019)", "Ricardo Antunes, “O Privilégio da Servidão” (2018) – a “uberização” do trabalho", "CLT (1943) – a criação dos direitos trabalhistas no Brasil"], "a": null}, {"d": "22/09", "n": 4, "t": "Os impactos da inteligência artificial na educação brasileira", "r": ["Filme “Ela” (Her, 2013)", "Yuval Harari, “21 Lições para o Século 21” (2018)", "Paulo Freire – educação como prática da autonomia"], "a": null}, {"d": "29/09", "n": 4, "t": "Caminhos para combater o bullying nas escolas brasileiras", "r": ["Filme “Extraordinário” (2017)", "Lei 13.185/2015 – Programa de Combate à Intimidação Sistemática", "Lei 14.811/2024 – bullying e cyberbullying passaram a ser crimes"], "a": null}, {"d": "06/10", "n": 4, "t": "A valorização do Sistema Único de Saúde (SUS) como direito universal (tema ENEM 2026)", "r": ["Constituição, art. 196 – “A saúde é direito de todos e dever do Estado”", "Lei Orgânica da Saúde (Lei 8.080/1990)", "Pandemia de covid-19 e a vacinação em massa pelo SUS"], "a": null}, {"d": "13/10", "n": 4, "t": "Desafios para erradicar o trabalho análogo à escravidão no Brasil", "r": ["Código Penal, art. 149 – crime de reduzir alguém à condição análoga à de escravo", "Lei Áurea (1888) – fim jurídico da escravidão, sem inclusão dos libertos", "“Lista Suja” do trabalho escravo – cadastro de empregadores flagrados"], "a": null}, {"d": "20/10", "n": 4, "t": "Caminhos para democratizar o acesso à leitura no Brasil", "r": ["Antonio Candido, “O Direito à Literatura” (ensaio curto)", "Pesquisa “Retratos da Leitura no Brasil” (Instituto Pró-Livro)", "Política Nacional de Leitura e Escrita (Lei 13.696/2018)"], "a": null}, {"d": "27/10", "n": 4, "t": "SIMULADO FINAL – tema surpresa, revelado só na hora (como no ENEM)", "r": ["Revise seus repertórios “coringa”: Constituição de 1988, Bauman, Paulo Freire", "Revise as leis que você mais usou no ano (ECA, LGPD, Estatuto da Pessoa Idosa)", "Revise 1 filme e 1 livro que você domina (ex.: “Quarto de Despejo”, “Torto Arado”)"], "a": "É o último treino do ano! Encerramento em outubro de 2027."}];
 const LISTAS = '../listas-de-moca/';
-const VER = '6';
+const VER = '7';
 // O GitHub guarda a página por alguns minutos: confere se há versão nova e recarrega sozinho
 fetch('versao.txt?' + Date.now(), { cache: 'no-store' }).then((r) => r.ok ? r.text() : '').then((v) => { v = v.trim(); if (v && v !== VER && !location.search.includes('v=' + v)) location.replace('./?v=' + v); }).catch(() => {});
 const WORKER = 'https://professor-corujo.marcoecasagrande.workers.dev/';
@@ -161,6 +176,7 @@ const dburl = async (p) => `${DB}/${p}.json?auth=${encodeURIComponent(await auth
 let saved = {};      // id -> redação salva
 let seenReps = LS.get('reps', {});
 let TEST = LS.get('teste', false);
+let tela = 'inicio', simT = 0;
 let S = null;        // sessão atual
 let timer = 0;
 
@@ -284,7 +300,7 @@ async function save(id, data) {
 
 /* ---------- Início ---------- */
 function home() {
-  stopSpeak(); clearInterval(timer); S = null;
+  stopSpeak(); clearInterval(timer); S = null; tela = 'home'; clearInterval(simT);
   paintHero();
   const c = current();
   let week;
@@ -310,7 +326,7 @@ function home() {
     }
   }
   const hist = essays.filter((w) => saved[keyOf(w.d)]?.avaliacao).map((w) => saved[keyOf(w.d)].avaliacao.total);
-  V.innerHTML = week + `<div class="grid">
+  V.innerHTML = `<div class="row" style="margin:0 0 12px"><button class="ghost" data-go="inicio">← Redação ou Simulados</button></div>` + week + `<div class="grid">
     <button class="tile" data-go="hist"><b>📈 Minha evolução</b><small>${hist.length ? `Última nota: ${hist[hist.length - 1]}` : 'Suas notas aparecem aqui'}</small></button>
     <button class="tile" data-go="cal"><b>🗓️ Calendário</b><small>Temas e repertórios do ano</small></button>
     <button class="tile" data-go="treino"><b>✍️ Treino livre</b><small>Escolha qualquer tema do ano</small></button>
@@ -540,7 +556,10 @@ async function novidades() {
 /* ---------- Cliques ---------- */
 document.addEventListener('click', (e) => {
   const t = e.target.closest('button,[data-go]'); if (!t) return;
-  if (t.id === 'homeBtn') return home();
+  if (t.id === 'homeBtn') return tela.startsWith('sim') ? simHome() : home();
+  if (t.dataset.go === 'inicio') return inicio();
+  if (t.dataset.go === 'sim') return simHome();
+  if (t.dataset.go === 'red') return home();
   if (t.dataset.say) { const src = t.dataset.say === 'orient' ? $('#orient')?.textContent : t.dataset.say === 'essay' ? essayParas() : V._say?.[t.dataset.say]; if (src) speak(src, t); return; }
   if (t.dataset.rep) { seenReps[t.dataset.rep] = !seenReps[t.dataset.rep]; LS.set('reps', seenReps); return home(); }
   if (t.dataset.open) return openSaved(t.dataset.open);
@@ -571,8 +590,146 @@ function mic(btn) {
   dict.start().catch(() => { btn.hidden = true; });
 }
 
+
+/* ---------- Tela de entrada ---------- */
+function inicio() {
+  stopSpeak(); clearInterval(timer); clearInterval(simT); S = null; tela = 'inicio';
+  paintHero();
+  $('#hSub').textContent = 'O que vamos treinar hoje?';
+  V.innerHTML = `<div class="duo">
+    <button data-go="red"><i>✍️</i><b>Redação</b><span>Uma redação por semana, por partes, com o Professor Corujo.</span></button>
+    <button data-go="sim"><i>📝</i><b>Simulados</b><span>Questões reais das provas do ENEM, por área.</span></button></div>`;
+}
+
+/* ---------- Simulados (questões reais do ENEM, buscadas em api.enem.dev) ---------- */
+const ENEM_API = 'https://api.enem.dev/v1';
+const AREAS = { linguagens: 'Linguagens', 'ciencias-humanas': 'Ciências Humanas', 'ciencias-natureza': 'Ciências da Natureza', matematica: 'Matemática' };
+const anoCache = new Map();
+let simRes = {};   // id -> resultado guardado
+let SIM = null;
+const simCfg = LS.get('simcfg', { area: 'linguagens', ano: 0, n: 10, lang: 'ingles', modo: 'estudo' });
+// O texto das questões vem de fora: tudo é escapado, e só imagens https e negrito/itálico simples viram marcação
+function md(t) {
+  return esc(t || '').replace(/!\[([^\]]*)\]\((https:\/\/[^)\s]+)\)/g, '<img alt="$1" src="$2" loading="lazy">')
+    .replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>').replace(/(^|[\s(])\*([^*\n]+)\*/g, '$1<i>$2</i>').replace(/\n/g, '<br>');
+}
+const semImg = (t) => String(t || '').replace(/!\[[^\]]*\]\([^)]*\)/g, ' (imagem) ').replace(/[*_#>]/g, '').replace(/\s+/g, ' ').trim();
+async function questoesDoAno(ano) {
+  if (anoCache.has(ano)) return anoCache.get(ano);
+  const p = (async () => {
+    const all = [];
+    for (let off = 0; off < 400; off += 50) {
+      const r = await fetch(`${ENEM_API}/exams/${ano}/questions?limit=50&offset=${off}`); if (!r.ok) throw new Error('enem ' + r.status);
+      const j = await r.json(); all.push(...(j.questions || []));
+      if (!j.metadata || !j.metadata.hasMore) break;
+    }
+    return all;
+  })();
+  anoCache.set(ano, p); p.catch(() => anoCache.delete(ano));
+  return p;
+}
+function simHome() {
+  stopSpeak(); clearInterval(simT); SIM = null; tela = 'sim';
+  paintHero('Simulados', 'Questões reais do ENEM, por área.');
+  const anos = []; for (let a = 2023; a >= 2009; a--) anos.push(a);
+  const op = (grupo, val, txt) => `<button data-simcfg="${grupo}" data-v="${val}" class="${String(simCfg[grupo]) === String(val) ? 'on' : ''}">${txt}</button>`;
+  const feitos = Object.values(simRes).filter((r) => r && r.n);
+  const resumo = Object.keys(AREAS).map((k) => { const rs = feitos.filter((r) => r.area === k); const n = rs.reduce((x, r) => x + r.n, 0), ac = rs.reduce((x, r) => x + r.acertos, 0);
+    return `<div><span>${AREAS[k]}</span><b>${n ? Math.round(ac / n * 100) + '%' : '—'}</b><div class="bar" style="grid-column:1/-1"><i style="width:${n ? ac / n * 100 : 0}%"></i></div><small>${n ? `${ac} de ${n} questões certas em ${rs.length} simulado(s)` : 'Nenhum simulado ainda'}</small></div>`; }).join('');
+  V.innerHTML = `<div class="row" style="margin:0 0 12px"><button class="ghost" data-go="inicio">← Redação ou Simulados</button></div>
+    <div class="card"><h2>Montar um simulado</h2>
+      <h3>Área</h3><div class="opts">${Object.keys(AREAS).map((k) => op('area', k, AREAS[k])).join('')}</div>
+      ${simCfg.area === 'linguagens' ? `<h3>Língua estrangeira</h3><div class="opts">${op('lang', 'ingles', 'Inglês')}${op('lang', 'espanhol', 'Espanhol')}</div>` : ''}
+      <h3>Prova</h3><div class="opts">${op('ano', 0, 'Sortear o ano')}${anos.map((a) => op('ano', a, a)).join('')}</div>
+      <h3>Quantas questões</h3><div class="opts">${op('n', 5, '5')}${op('n', 10, '10')}${op('n', 20, '20')}${op('n', 45, 'Área inteira (45)')}</div>
+      <h3>Correção</h3><div class="opts">${op('modo', 'estudo', 'A cada questão')}${op('modo', 'prova', 'Só no final, como na prova')}</div>
+      <div class="row"><button class="pri big" id="simStart">Começar o simulado</button></div><p class="tip" id="simMsg">No ENEM são cerca de 3 minutos por questão.</p></div>
+    <div class="card"><h2>Meus acertos por área</h2><div class="comp">${resumo}</div></div>`;
+}
+async function simStart() {
+  const b = $('#simStart'); b.disabled = true; b.innerHTML = '<span class="spin"></span> Buscando a prova…';
+  const ano = simCfg.ano || 2009 + Math.floor(Math.random() * 15);
+  try {
+    const all = await questoesDoAno(ano);
+    let qs = all.filter((q) => q.discipline === simCfg.area && (!q.language || q.language === simCfg.lang) && Array.isArray(q.alternatives) && q.alternatives.length >= 4 && q.correctAlternative);
+    if (qs.length > simCfg.n) { qs = qs.map((q) => [Math.random(), q]).sort((a, c) => a[0] - c[0]).slice(0, simCfg.n).map((x) => x[1]); }
+    qs.sort((a, c) => a.index - c.index);
+    if (!qs.length) throw new Error('vazio');
+    SIM = { id: 'sim-' + Date.now(), area: simCfg.area, ano, modo: simCfg.modo, qs, i: 0, resp: {}, visto: {}, exp: {}, t0: Date.now(), fim: 0 };
+    tela = 'simq'; clearInterval(simT); simT = setInterval(simTick, 1000); simQ();
+  } catch { b.disabled = false; b.textContent = 'Começar o simulado'; $('#simMsg').textContent = 'Não consegui buscar essa prova agora. Tente outro ano ou tente de novo.'; }
+}
+function simTick() { const el = $('#simClock'); if (!el || !SIM) return; const left = SIM.qs.length * 180 - Math.round((Date.now() - SIM.t0) / 1000), a = Math.abs(left); el.textContent = `${left < 0 ? '+' : ''}${Math.floor(a / 60)}:${String(a % 60).padStart(2, '0')}`; el.classList.toggle('late', left < 0); }
+function simQ(rever) {
+  stopSpeak();
+  const q = SIM.qs[SIM.i], marc = SIM.resp[q.index], mostra = rever || (SIM.modo === 'estudo' && SIM.visto[q.index]);
+  paintHero(`Questão ${SIM.i + 1} de ${SIM.qs.length}`, `ENEM ${SIM.ano} · ${AREAS[SIM.area]} · questão ${q.index} da prova`);
+  const alts = q.alternatives.map((a) => { const cls = mostra ? (a.letter === q.correctAlternative ? 'ok' : a.letter === marc ? 'bad' : '') : (a.letter === marc ? 'sel' : '');
+    return `<button class="alt ${cls}" data-alt="${esc(a.letter)}" ${mostra ? 'disabled' : ''}><b>${esc(a.letter)}</b><span>${md(a.text)}${a.file && /^https:\/\//.test(a.file) ? `<img alt="Alternativa ${esc(a.letter)}" src="${esc(a.file)}" loading="lazy">` : ''}</span></button>`; }).join('');
+  const jaNoTexto = (u) => (q.context || '').includes(u);
+  const imgs = (q.files || []).filter((u) => /^https:\/\//.test(u) && !jaNoTexto(u)).map((u) => `<img alt="Imagem da questão" src="${esc(u)}" loading="lazy">`).join('');
+  V.innerHTML = `<div class="sbar"><div class="sline"><button class="ghost" data-go="sim">← Sair</button>${rever ? '' : '<span class="clock" id="simClock">0:00</span>'}</div>
+      <div class="steps">${SIM.qs.map((x, j) => `<i class="${j === SIM.i ? 'now' : SIM.resp[x.index] ? 'done' : ''}"></i>`).join('')}</div></div>
+    <div class="card"><div class="qtxt">${md(q.context)}${imgs}${q.alternativesIntroduction ? `<p><b>${md(q.alternativesIntroduction)}</b></p>` : ''}</div>
+      <div class="row"><button class="sec speak" data-say="q">🔊 Ouvir a questão</button></div></div>
+    <div class="alts">${alts}</div>
+    <div id="simFb">${mostra ? simFbHTML(q, marc) : ''}</div>
+    <div class="row">${SIM.i ? '<button class="ghost" id="simPrev">← Anterior</button>' : ''}
+      ${!mostra && SIM.modo === 'estudo' ? `<button class="pri" id="simAns" ${marc ? '' : 'disabled'}>Responder</button>` : ''}
+      ${mostra || SIM.modo === 'prova' ? `<button class="pri" id="simNext">${SIM.i + 1 < SIM.qs.length ? 'Próxima →' : rever ? 'Voltar ao resultado' : 'Terminar o simulado'}</button>` : ''}</div>`;
+  V._say = { q: [semImg(q.context), semImg(q.alternativesIntroduction), ...q.alternatives.map((a) => `Alternativa ${a.letter}: ${semImg(a.text) || 'imagem'}.`)].filter(Boolean).join('\n') };
+  SIM.rever = !!rever; if (!rever) simTick();
+  window.scrollTo(0, 0);
+}
+function simFbHTML(q, marc) {
+  const ok = marc === q.correctAlternative;
+  return `<div class="card fb ${ok ? 'ok' : 'adj'}" style="margin-top:14px"><b>${ok ? '✅ Você acertou!' : marc ? `✏️ Não foi dessa vez. A certa é a ${esc(q.correctAlternative)}.` : `Sem resposta. A certa é a ${esc(q.correctAlternative)}.`}</b>
+    <div class="row"><button class="sec" id="simExp">🦉 Professor Corujo, explica?</button></div><div class="txt" id="simExpTxt" style="margin-top:10px">${esc(SIM.exp[q.index] || '')}</div></div>`;
+}
+async function simExplica() {
+  const q = SIM.qs[SIM.i], el = $('#simExpTxt'), b = $('#simExp');
+  if (!sample) { el.textContent = 'O professor não está conectado agora.'; return; }
+  b.disabled = true; el.innerHTML = '<span class="spin"></span> Pensando…';
+  const temImg = /!\[/.test(q.context || '') || (q.files || []).length || q.alternatives.some((a) => a.file);
+  try {
+    const r = await sample(`${ALICE}\n\nTAREFA: explique esta questão real do ENEM ${SIM.ano} (${AREAS[SIM.area]}) de um jeito simples, para ela aprender.\nENUNCIADO: ${semImg(q.context)}\nPERGUNTA: ${semImg(q.alternativesIntroduction)}\nALTERNATIVAS: ${q.alternatives.map((a) => `${a.letter}) ${semImg(a.text) || '(imagem)'}`).join(' | ')}\nGABARITO OFICIAL: ${q.correctAlternative}. ELA MARCOU: ${SIM.resp[q.index] || 'nada'}.\n${temImg ? 'Atenção: a questão tem imagem que você não está vendo; diga isso em uma frase se a imagem for necessária e explique o que der pelo texto.\n' : ''}Diga em até 120 palavras por que a alternativa do gabarito está certa e, se ela marcou outra, por que essa outra não serve. Não discorde do gabarito oficial. Sem markdown.`,
+      { onText: ({ text }) => { if ($('#simExpTxt') === el) el.textContent = text; } });
+    SIM.exp[q.index] = r.text.trim(); el.textContent = SIM.exp[q.index];
+    b.textContent = '🔊 Ouvir a explicação'; b.id = ''; b.dataset.say = 'exp'; b.disabled = false; V._say = { ...V._say, exp: SIM.exp[q.index] };
+  } catch { el.textContent = 'Não consegui a explicação agora. Tente de novo.'; b.disabled = false; }
+}
+function simFim() {
+  clearInterval(simT); stopSpeak(); tela = 'simfim';
+  if (!SIM.fim) {
+    SIM.fim = Date.now();
+    const itens = SIM.qs.map((q) => ({ q: q.index, r: SIM.resp[q.index] || '', c: q.correctAlternative }));
+    const res = { area: SIM.area, ano: SIM.ano, modo: SIM.modo, n: SIM.qs.length, acertos: itens.filter((x) => x.r === x.c).length, seg: Math.round((SIM.fim - SIM.t0) / 1000), fim: SIM.fim, itens };
+    SIM.res = res;
+    if (!TEST) { simRes[SIM.id] = res; const sid = SIM.id; if (auth?.currentUser) (async () => { try { await fetch(await dburl('familia/simulados/' + sid), { method: 'PUT', body: JSON.stringify({ u: Date.now(), j: JSON.stringify(res) }) }); } catch {} })(); }
+  }
+  const r = SIM.res;
+  paintHero('Resultado', `ENEM ${SIM.ano} · ${AREAS[SIM.area]}`);
+  V.innerHTML = `<div class="card"><img class="festa" alt="" src="festa.webp"><p class="muted">Você acertou</p><div class="total">${r.acertos}<small class="muted" style="font-size:18px"> de ${r.n}</small></div>
+      <p class="muted">Tempo: ${Math.floor(r.seg / 60)} min ${r.seg % 60} s · no ENEM seriam ${r.n * 3} min para ${r.n} questões.${TEST ? ' Modo teste: não foi guardado.' : ''}</p></div>
+    <div class="card"><h2>Rever as questões</h2><div class="hist">${SIM.qs.map((q, j) => { const m = SIM.resp[q.index], ok = m === q.correctAlternative; return `<button data-simrev="${j}"><span class="pill ${ok ? 'ok' : ''}">${ok ? '✓' : '✗'}</span><span>Questão ${q.index} · você: ${esc(m || '—')} · certa: ${esc(q.correctAlternative)}</span><b>›</b></button>`; }).join('')}</div></div>
+    <div class="row"><button class="pri" data-go="sim">Fazer outro simulado</button><button class="ghost" data-go="inicio">Voltar ao início</button></div>`;
+}
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.simcfg) { const g = t.dataset.simcfg, v = t.dataset.v; simCfg[g] = g === 'ano' || g === 'n' ? Number(v) : v; LS.set('simcfg', simCfg); return simHome(); }
+  if (t.id === 'simStart') return simStart();
+  if (!SIM) return;
+  const q = SIM.qs[SIM.i];
+  if (t.dataset.alt) { SIM.resp[q.index] = t.dataset.alt; document.querySelectorAll('.alt').forEach((a) => a.classList.toggle('sel', a === t)); const b = $('#simAns'); if (b) b.disabled = false; return; }
+  if (t.id === 'simAns') { SIM.visto[q.index] = true; return simQ(); }
+  if (t.id === 'simExp') return simExplica();
+  if (t.id === 'simPrev') { SIM.i--; return simQ(SIM.rever); }
+  if (t.id === 'simNext') { if (SIM.i + 1 < SIM.qs.length) { SIM.i++; return simQ(SIM.rever); } return SIM.rever ? simFim() : simFim(); }
+  if (t.dataset.simrev) { SIM.i = Number(t.dataset.simrev); tela = 'simq'; return simQ(true); }
+});
+
 /* ---------- Início do app ---------- */
-home();
+inicio();
 const loadScript = (src) => new Promise((ok, bad) => { const e = document.createElement('script'); e.src = src; e.onload = ok; e.onerror = () => bad(new Error('sem internet')); document.head.appendChild(e); });
 async function ask(prompt, opts = {}) {
   const r = await fetch(WORKER, { method: 'POST', signal: opts.signal, headers: { 'content-type': 'application/json', authorization: 'Bearer ' + await auth.currentUser.getIdToken() }, body: JSON.stringify({ prompt, long: !!opts.long }) });
@@ -605,7 +762,8 @@ async function loadSaved() {
     if (r.status === 401 || r.status === 403) { sample = null; gate('Esta conta do Google não está liberada. Peça para o papai liberar o seu e-mail no app Listas de Moca.', false); return; }
     const all = (await r.json()) || {};
     for (const [id, v] of Object.entries(all)) { try { if (v && v.j) saved[id] = JSON.parse(v.j); } catch {} }
-    if (!S && $('#hTitle').textContent === 'Oi, Alice!') home();
+    if (!S && tela === 'home') home();
+    try { const r2 = await fetch(await dburl('familia/simulados')); const al2 = (await r2.json()) || {}; for (const [id, v] of Object.entries(al2)) { try { if (v && v.j) simRes[id] = JSON.parse(v.j); } catch {} } if (tela === 'sim') simHome(); } catch {}
   } catch {}
 }
 (async () => {
