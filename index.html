@@ -189,6 +189,18 @@ function chunks(text) {
   }
   return out;
 }
+// Escolhe a voz mais natural que o aparelho tiver em português (premium > aprimorada/natural > comum)
+function bestVoice() {
+  let vs = []; try { vs = speechSynthesis.getVoices() || []; } catch {}
+  const score = (x) => { const n = `${x.name} ${x.voiceURI}`.toLowerCase(), l = String(x.lang).replace('_', '-').toLowerCase();
+    if (!l.startsWith('pt')) return -1;
+    let p = l === 'pt-br' ? 20 : 5;
+    if (/premium/.test(n)) p += 9; else if (/natural|neural/.test(n)) p += 8; else if (/enhanced|aprimorad/.test(n)) p += 6;
+    if (/siri/.test(n)) p += 4; if (/google/.test(n)) p += 2; if (/compact|espeak/.test(n)) p -= 3;
+    return p; };
+  return vs.map((x) => [score(x), x]).filter((a) => a[0] >= 0).sort((a, b) => b[0] - a[0]).map((a) => a[1])[0] || null;
+}
+try { speechSynthesis.getVoices(); speechSynthesis.addEventListener('voiceschanged', () => {}); } catch {}
 let speakingBtn = null;
 function stopSpeak() { try { tts?.stop(); } catch {} try { speechSynthesis.cancel(); } catch {} if (speakingBtn) { speakingBtn.textContent = speakingBtn.dataset.l; speakingBtn = null; } }
 async function speak(text, btn) {
@@ -201,7 +213,7 @@ async function speak(text, btn) {
     try { await tts.speak(parts.map((t) => ({ text: t })), { language: 'pt-BR', rate: 0.95 }); done(); return; } catch (e) { if (e?.code === 'stopped' || e?.code === 'viewer_stopped') { done(); return; } }
   }
   try {
-    const vs = speechSynthesis.getVoices(); const v = vs.find((x) => /pt-BR/i.test(x.lang)) || vs.find((x) => /^pt/i.test(x.lang));
+    const v = bestVoice();
     parts.forEach((t, i) => { const u = new SpeechSynthesisUtterance(t); u.lang = 'pt-BR'; if (v) u.voice = v; u.rate = 0.95; if (i === parts.length - 1) u.onend = done; speechSynthesis.speak(u); });
   } catch { done(); }
 }
