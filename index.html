@@ -198,9 +198,21 @@ function bestVoice() {
     if (/premium/.test(n)) p += 9; else if (/natural|neural/.test(n)) p += 8; else if (/enhanced|aprimorad/.test(n)) p += 6;
     if (/siri/.test(n)) p += 4; if (/google/.test(n)) p += 2; if (/compact|espeak/.test(n)) p -= 3;
     return p; };
+  const pick = LS.get('voz', ''); const chosen = pick && vs.find((x) => x.voiceURI === pick); if (chosen) return chosen;
   return vs.map((x) => [score(x), x]).filter((a) => a[0] >= 0).sort((a, b) => b[0] - a[0]).map((a) => a[1])[0] || null;
 }
 try { speechSynthesis.getVoices(); speechSynthesis.addEventListener('voiceschanged', () => {}); } catch {}
+function fillVoices() {
+  const sel = $('#vozSel'); if (!sel) return;
+  let vs = []; try { vs = (speechSynthesis.getVoices() || []).filter((x) => /^pt/i.test(x.lang)); } catch {}
+  const best = bestVoice(), pick = LS.get('voz', '');
+  sel.innerHTML = '';
+  const o0 = document.createElement('option'); o0.value = ''; o0.textContent = 'Automática (a melhor disponível)'; sel.appendChild(o0);
+  for (const x of vs) { const o = document.createElement('option'); o.value = x.voiceURI; o.textContent = `${x.name} · ${x.lang}`; sel.appendChild(o); }
+  sel.value = pick && vs.some((x) => x.voiceURI === pick) ? pick : '';
+  $('#vozInfo').textContent = vs.length ? `${vs.length} voz(es) em português. Em uso agora: ${best ? best.name : 'padrão do aparelho'}.` : 'Este aparelho não liberou nenhuma voz em português para o app; ele usa a voz padrão.';
+  sel.onchange = () => { LS.set('voz', sel.value); fillVoices(); };
+}
 let speakingBtn = null;
 function stopSpeak() { try { tts?.stop(); } catch {} try { speechSynthesis.cancel(); } catch {} if (speakingBtn) { speakingBtn.textContent = speakingBtn.dataset.l; speakingBtn = null; } }
 async function speak(text, btn) {
@@ -464,8 +476,10 @@ function regras() {
     <h3>Proposta de intervenção: 5 elementos</h3><p>Quem faz (agente) · O que faz (ação) · Como faz (meio/modo) · Para quê (finalidade) · Um detalhe a mais (detalhamento).</p>
     <h3>O que zera a redação</h3><p>Fugir do tema, não ser texto dissertativo-argumentativo, ter até 7 linhas, copiar os textos de apoio, trecho sem relação com o tema, desenhos ou palavrões, assinar ou se identificar, escrever em outra língua, deixar em branco.</p>
     <div class="row">${spkBtn('regras')}</div></div>
+    <div class="card"><h2>Voz do professor</h2><p class="muted" style="margin:0 0 10px">Estas são as vozes em português que este aparelho libera para o app.</p><select id="vozSel" style="width:100%;min-height:48px;border-radius:14px;padding:8px 12px;border:2px solid var(--line);background:var(--card)"></select><div class="row"><button class="sec" id="vozTest">🔊 Testar esta voz</button></div><p class="tip" id="vozInfo"></p></div>
     <div class="card"><h2>Sobre o Professor Corujo</h2><p>O Professor Corujo é uma inteligência artificial (o Claude, da Anthropic), não uma pessoa. Ele pode errar: na dúvida, confirme com a sua professora de redação. As novidades do ENEM chegam no e-mail de quinta-feira.</p></div>`;
   V._say = { regras: 'As cinco competências: escrita formal; tema e repertório; organização dos argumentos; ligação entre as ideias; e proposta de intervenção com agente, ação, meio, finalidade e detalhamento. Zera a redação: fugir do tema, ter até sete linhas, copiar os textos de apoio, se identificar ou deixar em branco.' };
+  fillVoices(); try { speechSynthesis.addEventListener('voiceschanged', fillVoices); } catch {}
 }
 const novHTML = (n) => `<p class="muted">Conferido em ${esc(n.quando)}</p><p class="txt">${esc(n.texto)}</p><div class="src">${(n.fontes || []).filter((f) => /^https:\/\//.test(f.url)).map((f) => `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.title || f.url)}</a>`).join('')}</div>`;
 async function novidades() {
@@ -502,6 +516,7 @@ document.addEventListener('click', (e) => {
   if (t.id === 'apply') { const f = S.fb[PARTES[S.step].k]; $('#txt').value = f.texto_revisado; S.partes[PARTES[S.step].k] = f.texto_revisado; save(S.id, { partes: S.partes }); t.textContent = '✓ Corrigido'; t.disabled = true; return; }
   if (t.id === 'eval') return evaluate();
   if (t.id === 'novBtn') return novidades();
+  if (t.id === 'vozTest') return speak('Olá, Alice! Eu sou o Professor Corujo. Vamos treinar a redação de hoje?', t);
   if (t.id === 'mic') return mic(t);
 });
 function essayParas() { const el = $('#essay'); return el ? [...el.querySelectorAll('p')].map((p) => p.textContent).join('\n') : ''; }
